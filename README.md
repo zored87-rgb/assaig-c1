@@ -1,0 +1,9 @@
+# Assaig C1
+
+Práctica independiente y gratuita para preparar el C1 de valenciano, en español, ruso, ucraniano, rumano, inglés y árabe. Versión de prueba.
+
+Abrir: https://zored87-rgb.github.io/assaig-c1/
+
+No es una web de la JQCV ni tiene relación con ella. Los ejercicios se han escrito con ayuda de inteligencia artificial y todavía no los ha revisado un profesor nativo. Si encuentras un error, avisa en «Issues».
+
+Todos los derechos reservados.

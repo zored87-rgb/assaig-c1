@@ -1,0 +1,116 @@
+/* Idea: les rajoles de Manises. Cada tema és una rajola que es pinta quan el superes;
+   el nom es compon lletra a lletra, com les plaques dels carrers de València. */
+@font-face{font-family:Alegreya;font-weight:800;src:url(alegreya-800.woff2) format('woff2');font-display:swap}
+:root{color-scheme:light;--blau:#17399b;--fosc:#0f2768;--text:#16203f;--suau:#4d5b85;--ratlla:#b9c6e6;--taronja:#ef7d1a;--groc:#f6b91c;--verd:#2c7a46;--roig:#b5341b;--cel:#dfe9fb;
+ --w:#fff;--y:#f6b91c;--o:#ef7d1a;--r:#c93c20;--g:#3f8f4f;--b:#2f5cc4;--l:#0f2768}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--text);font:17px/1.45 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;min-height:100dvh}
+main{max-width:42rem;margin:0 auto;padding:0 18px calc(32px + env(safe-area-inset-bottom));outline:0;min-height:100dvh;display:flex;flex-direction:column}
+h1,h2,h3,.val{font-family:Alegreya,Georgia,serif;font-weight:800;line-height:1.14;color:var(--blau);text-wrap:balance}
+h1{font-size:2.1rem}h2{font-size:1.5rem;margin:34px 0 4px}h3{font-size:1.16rem}
+.suau{color:var(--suau);font-size:.95rem}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;text-align:left}
+a{color:var(--blau)}
+:focus-visible{outline:3px solid var(--taronja);outline-offset:3px}
+.boto{display:block;width:100%;min-height:56px;padding:14px 18px;border-radius:4px;background:var(--blau);color:#fff;font-weight:650;font-size:1.08rem;margin-top:14px;text-align:center;text-decoration:none}
+.boto:active{background:var(--fosc)}.boto.clar{background:none;color:var(--blau);box-shadow:inset 0 0 0 2px var(--blau)}
+.dalt{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:max(12px,env(safe-area-inset-top)) 0 10px}
+.enllac{color:var(--blau);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:8px 0}
+.baix{margin-top:auto;padding-top:22px}
+.idioma{display:flex;box-shadow:inset 0 0 0 1.5px var(--ratlla);border-radius:4px;margin-left:auto;flex:none}
+.idioma button{min-height:44px;padding:0 13px;font-weight:600;color:var(--suau)}
+.idioma [aria-pressed=true]{background:var(--blau);color:#fff;border-radius:4px}
+
+/* Portada */
+.panell{display:block;height:clamp(230px,46vw,330px);width:calc(100% + 36px);margin:0 -18px;border-bottom:7px solid var(--blau)}
+.lletres{display:flex;flex-wrap:wrap;gap:3px;margin:-38px 0 14px;position:relative}
+.lletres span{display:grid;place-items:center;width:clamp(33px,9.4vw,52px);aspect-ratio:1/1.16;background:#fff;color:var(--blau);font-size:clamp(1.7rem,8vw,2.7rem);line-height:1;padding-bottom:.08em;box-shadow:inset 0 0 0 2px var(--blau),0 2px 0 #0f276855}
+.lletres .c{background:var(--taronja);color:var(--fosc)}.lletres .buit{width:10px;background:none;box-shadow:none}
+.parts{margin-top:8px}
+.part{display:grid;grid-template-columns:62px 1fr auto;gap:14px;align-items:center;width:100%;padding:12px 0;border-top:1px solid var(--ratlla);text-decoration:none;color:inherit}
+.part .dib{width:62px;height:62px}.part>b{font:800 1.5rem Alegreya,Georgia,serif;color:var(--blau)}
+.part small{display:block;font-size:.92rem;color:var(--suau)}
+
+/* Mur de rajoles */
+.mur{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:#c9cfdd;padding:4px;margin-top:14px}
+@media(min-width:560px){.mur{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.raj{position:relative;background:#fff;aspect-ratio:1/1.12;padding:14px 8px 12px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;overflow:hidden;
+ background:radial-gradient(circle at 0 0,var(--c) 0 13px,#fff 13px 17px,var(--c) 17px 19px,#0000 19px),radial-gradient(circle at 100% 0,var(--c) 0 13px,#fff 13px 17px,var(--c) 17px 19px,#0000 19px),radial-gradient(circle at 0 100%,var(--c) 0 13px,#fff 13px 17px,var(--c) 17px 19px,#0000 19px),radial-gradient(circle at 100% 100%,var(--c) 0 13px,#fff 13px 17px,var(--c) 17px 19px,#0000 19px),#fff;--c:var(--blau)}
+.raj .dib{width:62%;flex:1}.raj h3{font-size:1.1rem;padding:0 10px}.raj small{color:var(--suau);font-size:.86rem;padding:0 12px;line-height:1.25}
+.pend{--y:#e4ecfa;--o:#cddaf4;--r:#b6c8ed;--g:#d5e0f6;--b:#a9beea;--l:#3d5cae}.raj.pend{--c:#a9beea}
+.dib{display:block}
+
+/* Preguntes */
+.barra{height:12px;background:var(--cel);flex:1}.barra i{display:block;height:100%;background:var(--taronja);transition:width .25s}
+.frase{font-size:1.75rem;margin:22px 0 20px}.frase u{text-decoration:none;display:inline-block;min-width:3.2em;border-bottom:4px solid var(--taronja);text-align:center}
+.op{display:block;width:100%;min-height:58px;padding:13px 16px;margin-top:10px;border-radius:4px;box-shadow:inset 0 0 0 2px var(--ratlla);font-size:1.12rem;font-weight:600}
+.op:disabled{color:inherit;cursor:default}.op.be{background:#dff1e2;box-shadow:inset 0 0 0 3px var(--verd)}.op.mal{background:#fbe3dc;box-shadow:inset 0 0 0 3px var(--roig)}
+.perque{margin-top:18px;padding:14px 16px;background:var(--cel)}.perque b{display:block}
+.text p{margin-top:12px;font-size:1.08rem;line-height:1.6}.text{padding-bottom:18px;border-bottom:1px solid var(--ratlla)}
+.nota{font:800 5rem/1 Alegreya,Georgia,serif;font-variant-numeric:lining-nums;color:var(--blau)}
+.final{display:grid;grid-template-columns:1fr 130px;align-items:center;gap:12px;margin:18px 0}.final .dib{width:130px;height:130px}
+.repas{padding:12px 0;border-top:1px solid var(--ratlla)}.repas .val{font-size:1.15rem}.repas del{color:var(--roig)}.repas ins{color:var(--verd);text-decoration:none}
+
+/* Regla i text amb buits */
+.regla{padding-left:1.1em;margin-top:6px}.regla li{margin-top:8px}.regla li::marker{color:var(--taronja)}.perque p+p{margin-top:4px}
+.part.text15{grid-template-columns:1fr auto}
+.buits p{line-height:2.05}.buits{border:0}
+.forat{display:inline;min-width:3em;padding:3px 10px;border-radius:4px;background:var(--cel);color:var(--blau);font-weight:700;text-align:center;box-shadow:inset 0 -3px 0 var(--ratlla);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.forat.ara{outline:3px solid var(--taronja);outline-offset:1px}.forat.be{background:#dff1e2;color:var(--verd);box-shadow:none;padding:3px 6px}.forat.mal{background:#fbe3dc;color:var(--roig);box-shadow:none;padding:3px 6px}
+.tauler{position:sticky;bottom:0;margin:auto -18px calc(-32px - env(safe-area-inset-bottom));padding:10px 18px calc(16px + env(safe-area-inset-bottom));background:#fff;border-top:3px solid var(--blau)}
+.tauler .op{min-height:50px;padding:10px 16px;margin-top:8px}.tauler .perque{margin-top:8px}
+.tipus{width:100%;border-collapse:collapse}.tipus td{padding:9px 0;border-top:1px solid var(--ratlla)}.tipus td+td{text-align:right;font-weight:700;color:var(--blau)}
+
+/* Paraules */
+.fitxa{font-size:1.2rem;line-height:1.6}.fitxa u{text-decoration:none;display:inline-block;min-width:3.4em;border-bottom:3px solid var(--taronja)}
+.perque.ex b{display:inline;color:var(--blau)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* Redacció */
+textarea{width:100%;min-height:300px;font:inherit;font-size:1.08rem;line-height:32px;color:inherit;padding:12px 14px;border:2px solid var(--ratlla);border-radius:4px;resize:vertical;margin-top:14px;background:repeating-linear-gradient(#0000 0 31px,var(--cel) 31px 32px) 0 12px/100% auto local}
+textarea:focus{border-color:var(--blau);outline:0}
+.fila{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+.check{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--ratlla)}.check input{width:24px;height:24px;flex:none;accent-color:var(--blau)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Encàrrec i infografia */
+.enc{font-size:1.15rem;margin-top:14px}.enc+.regla{font-size:1.05rem}
+.inf{margin-top:18px;border:3px solid var(--blau);border-radius:4px;overflow:hidden}
+.inf figcaption{background:var(--blau);color:#fff;font-size:1.5rem;padding:12px 16px}
+.inf>.suau{padding:10px 16px}
+.barres{padding:14px 16px 4px}.barres>div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin-top:9px}.barres i{grid-column:1/-1;height:12px;background:var(--taronja)}
+.barres+.barres i{background:var(--verd)}
+.xifres{background:var(--cel);margin-top:16px;padding:6px 16px}.xifres p{padding:10px 0;margin:0}.xifres p+p{border-top:1px solid var(--ratlla)}.xifres b{display:block;font:800 1.7rem/1.1 Alegreya,Georgia,serif;font-variant-numeric:lining-nums;color:var(--blau)}
+.mostra{margin-top:26px;border-top:1px solid var(--ratlla)}.mostra summary{min-height:52px;padding:14px 0;color:var(--blau);font-weight:650;cursor:pointer}
+
+/* Examen */
+.op[aria-pressed=true]{background:var(--cel);box-shadow:inset 0 0 0 3px var(--blau)}
+.forat.triat{background:var(--blau);color:#fff;box-shadow:none;padding:3px 8px}
+.part.feta>b{color:var(--verd)}#temps{font-variant-numeric:tabular-nums;color:var(--blau)}
+.tria+.tria{border-top:5px solid var(--blau);margin-top:30px}
+.niv{border:0;padding:16px 0 0;margin-top:14px;border-top:1px solid var(--ratlla)}.niv legend{padding:0;float:left;width:100%;margin-bottom:10px}.niv legend b{display:block}
+.niv>div{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:8px}.niv label{position:relative}.niv input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.niv span{display:grid;place-items:center;min-height:48px;border-radius:4px;box-shadow:inset 0 0 0 2px var(--ratlla);font-weight:600}.niv input:checked+span{background:var(--blau);color:#fff;box-shadow:none}.niv input:focus-visible+span{outline:3px solid var(--taronja);outline-offset:2px}
+
+/* Errades habituals i versió completa */
+.caca{line-height:1.75}.mot{display:inline;font:inherit;color:inherit;padding:3px 2px;border-radius:4px;box-shadow:inset 0 -2px 0 var(--ratlla)}
+.mot:disabled{cursor:default;box-shadow:none}.mot.err{background:#fbe3dc;color:var(--roig);text-decoration:line-through}.mot.no{box-shadow:inset 0 -3px 0 var(--taronja)}
+.pany{width:22px;height:22px;color:var(--suau);vertical-align:middle}.raj .pany{position:absolute;top:10px;right:10px}
+.plans th{font-weight:600;color:var(--suau);text-align:right;padding:6px 0 8px}.plans th+th,.plans td+td{padding-left:16px}.plans td:nth-child(2){color:var(--suau)}
+
+/* Pla de hui i punts febles */
+.hui{margin-top:20px;padding:16px;border:3px solid var(--blau);border-radius:4px}.hui h2{margin-top:0}.hui .extra{margin-top:10px}.compte{text-align:center;margin-top:6px}
+.setmana{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:12px 0 8px;text-align:center;font-size:.85rem;color:var(--suau)}
+.setmana i{display:block;aspect-ratio:1;border-radius:3px;margin-bottom:3px;box-shadow:inset 0 0 0 2px var(--ratlla)}.setmana .fet i{box-shadow:none;background:radial-gradient(circle at 50% 56%,var(--taronja) 0 33%,#0000 34%),var(--blau)}.setmana .ara{color:var(--blau);font-weight:700}.setmana .ara:not(.fet) i{box-shadow:inset 0 0 0 3px var(--taronja)}
+.posa{padding:12px 0 6px}.posa label{font-weight:650}.posa input{display:block;width:100%;min-height:52px;margin:8px 0;padding:8px 12px;font:inherit;font-size:1.08rem;color:inherit;background:#fff;border:2px solid var(--ratlla);border-radius:4px}
+.feble i{display:block;height:8px;margin-top:8px;background:var(--cel);border-radius:2px}.feble i i{margin:0;background:var(--verd)}.feble .mal i{background:var(--taronja)}.avisE{margin-top:8px}
+.marcat{margin:10px 0 4px}.marcat mark{background:none;color:inherit;text-decoration:underline 3px var(--roig);text-underline-offset:4px}.marcat sup{font-weight:700;color:var(--roig);margin-left:2px;font-size:.7em}
+.errs{padding-inline-start:2.2em;margin:0}.errs li::marker{color:var(--roig);font-weight:700}.errs .suau{margin-top:2px}
+/* Sis llengües: en pantalles estretes els botons es fan més menuts. En àrab la pàgina va de dreta a esquerra i el valencià, al revés */
+.idioma button{padding:0 9px}.dalt:has(>p+.idioma){flex-wrap:wrap}.dalt>p:has(+.idioma){flex:1 1 100%}.dalt>p+.idioma{margin:0}
+[dir=rtl] .lletres{direction:ltr}
+[dir=rtl] button,[dir=rtl] .suau{text-align:start}[dir=rtl] .boto{text-align:center}
+[dir=rtl] [lang=ca],[dir=rtl] textarea{direction:ltr;unicode-bidi:isolate;text-align:left}
+[dir=rtl] :is(h1,h2,h3)[lang=ca]{text-align:right}[dir=rtl] .raj *{text-align:center}
+[dir=rtl] .suau[lang=ar]{direction:rtl}
