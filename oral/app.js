@@ -6,8 +6,6 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const CLAU_APP = 'assaig-c1', CLAU_VAL = 'assaig-oral-val', T_VAL = { ...T };
 const llig = (k, f) => { try { return f(localStorage.getItem(k)); } catch (e) { console.warn('no es pot llegir', k, e); return null; } };
 const idiomaApp = llig(CLAU_APP, v => (JSON.parse(v || '{}') || {}).idioma);
-// Part gratuïta: només el primer full, si no s'ha obert la versió completa (E.ple de l'aplicació)
-const complet = llig(CLAU_APP, v => !!(JSON.parse(v || '{}') || {}).ple), fullObert = i => i === 0 || complet;
 let idi = llig(CLAU_VAL, v => v) ? 'val' : LLENGUES.some(l => l[0] === idiomaApp) ? idiomaApp : idiomaNavegador();
 // Text en la llengua triada; en mode val les mostres s'expliquen en castellà
 const tx = x => segons(idi === 'val' ? 'es' : idi, x.es, x.ru);
@@ -121,11 +119,11 @@ async function inici() {
     <p class="suau">${T.passos} ${T.durada}.</p>
     ${ult ? `<div class="consell"><b>${T.consellUltim}</b>${tracta(ult).consell}</div>` : ''}
     <h2>${T.triaFull}</h2>
-    <div class="fulls">${FULLS.map((f, i) => `<button class="placa" data-f="${i}"><h3 lang="ca">${f.titol}</h3><span class="suau">${T.full} ${i + 1}${!fullObert(i) ? ' · ' + T.tancat : fets.has(f.id) ? ' · ' + T.fet : ''}</span></button>`).join('')}</div>
+    <div class="fulls">${FULLS.map((f, i) => `<button class="placa" data-f="${i}"><h3 lang="ca">${f.titol}</h3><span class="suau">${T.full} ${i + 1}${fets.has(f.id) ? ' · ' + T.fet : ''}</span></button>`).join('')}</div>
     ${l.length ? `<h2>${T.teus}</h2><div class="llista">${l.map(s => `<button data-s="${s.id}"><span lang="ca">${temaDe(s).titol}</span><span class="suau">${s.consell ? new Date(s.id).toLocaleDateString('ca-ES', { day: 'numeric', month: 'numeric' }) : T.senseAcabar}</span></button>`).join('')}</div>` : ''}
     <p class="suau privat">${guardaBe ? T.privat : T.noGuardat}</p><p class="suau">${T.independent}</p>`);
   app.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { posaIdioma(b.dataset.l); inici(); });
-  app.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { if (fullObert(+b.dataset.f)) tria(+b.dataset.f); else location.href = '../index.html#ple'; });
+  app.querySelectorAll('[data-f]').forEach(b => b.onclick = () => tria(+b.dataset.f));
   app.querySelectorAll('[data-s]').forEach(b => b.onclick = () => obri(l.find(s => s.id === +b.dataset.s)));
 }
 function obri(s) {

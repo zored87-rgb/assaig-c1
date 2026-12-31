@@ -8,9 +8,9 @@ ERRADES.forEach(g => g.p.forEach((p, i) => PREG.set(`e-${g.id}-${i}`, [p[0].repl
 
 function errades() {
   pinta(`${dalt()}<div class="final" style="margin-top:0"><div><h1>${t('erd')}</h1><p class="suau">${t('erdI')}</p></div><div>${dibuix('ratpenat')}</div></div>
-   <div class="parts">${ERRADES.map((g, i) => { const n = E.millor['e-' + g.id]; return `<button class="part text15" data-n="${i}"><span><h3 lang="ca">${g.nom}</h3><small>${tx(g)}</small></span><b>${!obert('errades', g.id) ? pany() : n === undefined ? '→' : `${n}/${g.p.length}`}</b></button>`; }).join('')}</div>`);
+   <div class="parts">${ERRADES.map((g, i) => { const n = E.millor['e-' + g.id]; return `<button class="part text15" data-n="${i}"><span><h3 lang="ca">${g.nom}</h3><small>${tx(g)}</small></span><b>${n === undefined ? '→' : `${n}/${g.p.length}`}</b></button>`; }).join('')}</div>`);
   clic('#torna', inici);
-  clic('[data-n]', e => { const g = ERRADES[+e.dataset.n]; siObert('errades', g.id, () => caca(g), errades); });
+  clic('[data-n]', e => caca(ERRADES[+e.dataset.n]));
 }
 function caca(g) {
   const l = mescla(g.p.map((p, i) => ({ p, k: `e-${g.id}-${i}` }))), mals = [];

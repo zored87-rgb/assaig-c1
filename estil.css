@@ -96,8 +96,6 @@ textarea:focus{border-color:var(--blau);outline:0}
 /* Errades habituals i versió completa */
 .caca{line-height:1.75}.mot{display:inline;font:inherit;color:inherit;padding:3px 2px;border-radius:4px;box-shadow:inset 0 -2px 0 var(--ratlla)}
 .mot:disabled{cursor:default;box-shadow:none}.mot.err{background:#fbe3dc;color:var(--roig);text-decoration:line-through}.mot.no{box-shadow:inset 0 -3px 0 var(--taronja)}
-.pany{width:22px;height:22px;color:var(--suau);vertical-align:middle}.raj .pany{position:absolute;top:10px;right:10px}
-.plans th{font-weight:600;color:var(--suau);text-align:right;padding:6px 0 8px}.plans th+th,.plans td+td{padding-left:16px}.plans td:nth-child(2){color:var(--suau)}
 
 /* Pla de hui i punts febles */
 .hui{margin-top:20px;padding:16px;border:3px solid var(--blau);border-radius:4px}.hui h2{margin-top:0}.hui .extra{margin-top:10px}.compte{text-align:center;margin-top:6px}

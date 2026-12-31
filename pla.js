@@ -14,10 +14,10 @@ const DIA_META = 10, FLUIX = .75, MIN_RESP = 4;
 
 // De cada pregunta: tipus (t: tema, b: buit, e: errada) i contingut al qual pertany, per a respectar la part gratuïta
 const FONT = new Map();
-TEMES.forEach(m => m.p.forEach((_, i) => FONT.set(m.id + i, { c: 't:' + m.id, on: ['temes', m.id] })));
-BUITS.forEach(b => b.h.forEach((h, i) => FONT.set(`b-${b.id}-${i}`, { c: 'b:' + h[3], on: ['buits', b.id] })));
-ERRADES.forEach(g => g.p.forEach((_, i) => FONT.set(`e-${g.id}-${i}`, { c: 'e:' + g.id, on: ['errades', g.id] })));
-const obertes = () => [...FONT.keys()].filter(k => obert(...FONT.get(k).on));
+TEMES.forEach(m => m.p.forEach((_, i) => FONT.set(m.id + i, { c: 't:' + m.id })));
+BUITS.forEach(b => b.h.forEach((h, i) => FONT.set(`b-${b.id}-${i}`, { c: 'b:' + h[3] })));
+ERRADES.forEach(g => g.p.forEach((_, i) => FONT.set(`e-${g.id}-${i}`, { c: 'e:' + g.id })));
+const obertes = () => [...FONT.keys()];
 const nomTipus = c => { const [q, id] = [c[0], c.slice(2)]; return q === 'b' ? { nom: id[0].toUpperCase() + id.slice(1), sub: dosT(...TIPUS_BUIT[id]) } : (x => ({ nom: x.nom, sub: tx(x) }))((q === 't' ? TEMES : ERRADES).find(x => x.id === id)); };
 
 function febles() {
@@ -83,10 +83,10 @@ function sessioDia() {
 /* ---------- Punts febles ---------- */
 function pantallaFebles() {
   const l = febles(), poc = l.filter(x => x.n < MIN_RESP), prou = l.filter(x => x.n >= MIN_RESP), mal = prou.filter(x => x.f < FLUIX), be = prou.filter(x => x.f >= FLUIX);
-  const fila = x => { const q = nomTipus(x.c), tancat = !tandaTipus(x.c).length; return `<button class="part text15 feble" data-c="${x.c}"><span><h3 lang="ca">${q.nom}</h3><small>${q.sub}, ${t('febDe')[x.c[0]]}${x.pend ? `; ${t('febErr')}: ${x.pend}` : ''}</small>${x.n ? `<i class="${x.f < FLUIX ? 'mal' : ''}"><i style="width:${Math.max(3, x.f * 100)}%"></i></i>` : ''}</span><b>${tancat ? pany() : x.n ? Math.round(x.f * 100) + ' %' : '→'}</b></button>`; };
+  const fila = x => { const q = nomTipus(x.c); return `<button class="part text15 feble" data-c="${x.c}"><span><h3 lang="ca">${q.nom}</h3><small>${q.sub}, ${t('febDe')[x.c[0]]}${x.pend ? `; ${t('febErr')}: ${x.pend}` : ''}</small>${x.n ? `<i class="${x.f < FLUIX ? 'mal' : ''}"><i style="width:${Math.max(3, x.f * 100)}%"></i></i>` : ''}</span><b>${x.n ? Math.round(x.f * 100) + ' %' : '→'}</b></button>`; };
   const bloc = (tit, sub, q) => q.length ? `<h2>${t(tit)}</h2>${sub ? `<p class="suau">${t(sub)}</p>` : ''}<div class="parts">${q.map(fila).join('')}</div>` : '';
   pinta(`${dalt()}<h1>${t('feb')}</h1><p class="suau">${l.length ? t('febS') : ''} ${t('febCom')}</p>${l.length ? '' : `<p class="perque">${t('febBuit')}</p>`}
    ${prou.length && !mal.length ? `<p class="perque">${t('febNo')}</p>` : ''}${bloc('febMal', '', mal)}${bloc('febPoc', 'febPocS', poc)}${bloc('febBe', '', be)}`);
   clic('#torna', inici);
-  clic('[data-c]', e => { const c = e.dataset.c; if (!tandaTipus(c).length) return ple(pantallaFebles); prova({ ico: 'flama', nom: nomTipus(c).nom, tria: () => tandaTipus(c), arrere: pantallaFebles }); });
+  clic('[data-c]', e => { const c = e.dataset.c; prova({ ico: 'flama', nom: nomTipus(c).nom, tria: () => tandaTipus(c), arrere: pantallaFebles }); });
 }

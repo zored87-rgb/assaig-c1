@@ -51,7 +51,7 @@ BUITS.forEach(b => { let n = 0; b.text.forEach(par => { const ini = n; const fr 
   for (let i = ini; i < n; i++) { const f = fr.split(/(?<=[.?!»])\s+(?=[\p{Lu}\u0001«])/u).find(q => q.includes(`\u0001${i}\u0002`)); const h = b.h[i];
     PREG.set(`b-${b.id}-${i}`, [unix(f.replace(/\u0001(\d+)\u0002/g, (_, k) => +k === i ? '___' : b.h[k][0])), h[0], h[1], h[2], h[4], h[5]]); } }); });
 const clausDe = m => m.p.map((_, i) => m.id + i);
-const tandaTema = m => mescla(clausDe(m)).slice(0, TANDA), tandaSim = () => mescla(TEMES.filter(m => obert('temes', m.id)).flatMap(clausDe)).slice(0, 20);
+const tandaTema = m => mescla(clausDe(m)).slice(0, TANDA), tandaSim = () => mescla(TEMES.flatMap(clausDe)).slice(0, 20);
 // Abans cada tema tenia totes les preguntes en una volta (8 els primers huit temes, 10 la resta): el millor resultat passa a l'escala de 10
 if (!E.escala10) { TEMES.slice(0, 8).forEach(m => { if (E.millor[m.id] !== undefined) E.millor[m.id] = Math.round(E.millor[m.id] * TANDA / 8); }); E.escala10 = true; }
 // Pregunta: [enunciat, correcta, falses..., explicació es, explicació ru]
@@ -76,22 +76,21 @@ function inici() {
    ${blocHui()}
    <h2>${t('parts')}</h2><p class="suau">${t('pes')}</p>
    <div class="parts">${part('est', 'taronja', t('est'), t('estS'), 20)}${part('lec', 'barca', t('lec'), t('lecS'), 10)}${part('red', 'micalet', t('red'), t('redS'), 35)}${part('oral', 'ratpenat', t('oral'), t('oralS'), 35)}<button class="part" id="voc">${dibuix('magrana')}<span><h3>${t('voc')}</h3><small>${t('vocS')}</small></span><b>${perRepassar().length || '→'}</b></button><button class="part" id="erd">${dibuix('flama')}<span><h3>${t('erd')}</h3><small>${t('erdS')}</small></span><b>→</b></button></div>
-   <button class="boto clar" id="ple">${E.ple ? t('pleT') : `${t('pleT')}: ${t('pleVeu').toLowerCase()}`}</button>
    <h2 id="mur">${t('mur')}</h2><p class="suau">${t('murS')}</p>
-   <div class="mur">${TEMES.map(m => { const n = E.millor[m.id]; return `<button class="raj ${n >= aprovat(TANDA) ? '' : 'pend'}" data-t="${m.id}">${obert('temes', m.id) ? '' : pany()}${dibuix(m.ico)}<h3 lang="ca">${m.nom}</h3><small>${n === undefined ? tx(m) : `${t('millor')}: ${n}/${TANDA}`}</small></button>`; }).join('')}</div>
-   <h2>${t('exT')}</h2><p class="suau">${t('exS')}</p><button class="boto" id="exa">${!obert('examen') ? `${t('exCom')} ${pany()}` : E.examen ? (E.examen.fase === 'escrit' ? `${t('exCont')} (${hores(TEMPS_EXAMEN - E.examen.gastat)})` : t('exRes')) : t('exCom')}</button>
-   <button class="boto clar" id="sim">${t('sim')}</button><p class="suau" style="text-align:center;margin-top:6px">${t(E.ple ? 'simS' : 'simGr')}${E.millor.sim === undefined ? '' : `, ${t('millor')}: ${E.millor.sim}/20`}</p>
+   <div class="mur">${TEMES.map(m => { const n = E.millor[m.id]; return `<button class="raj ${n >= aprovat(TANDA) ? '' : 'pend'}" data-t="${m.id}">${dibuix(m.ico)}<h3 lang="ca">${m.nom}</h3><small>${n === undefined ? tx(m) : `${t('millor')}: ${n}/${TANDA}`}</small></button>`; }).join('')}</div>
+   <h2>${t('exT')}</h2><p class="suau">${t('exS')}</p><button class="boto" id="exa">${E.examen ? (E.examen.fase === 'escrit' ? `${t('exCont')} (${hores(TEMPS_EXAMEN - E.examen.gastat)})` : t('exRes')) : t('exCom')}</button>
+   <button class="boto clar" id="sim">${t('sim')}</button><p class="suau" style="text-align:center;margin-top:6px">${t('simS')}${E.millor.sim === undefined ? '' : `, ${t('millor')}: ${E.millor.sim}/20`}</p>
    ${Object.keys(E.errors).length ? `<button class="boto clar" id="err">${t('err')} (${Object.keys(E.errors).length})</button><p class="suau" style="text-align:center;margin-top:6px">${t('febCom')}</p>` : ''}
    <div id="instal"></div><p class="suau" style="margin-top:26px">${desa ? t('enl') : t('nosave')} ${t('indep')}</p><button class="enllac" id="info">${t('infT')}</button>`);
   clic('[data-l]', e => { E.idioma = e.dataset.l; guarda(); inici(); });
-  clic('[data-t]', e => siObert('temes', e.dataset.t, () => tema(e.dataset.t), irMur));
-  clic('#erd', errades); clic('#ple', () => ple()); clic('#info', () => info());
+  clic('[data-t]', e => tema(e.dataset.t));
+  clic('#erd', errades); clic('#info', () => info());
   clic('#est', llengua);
-  clic('#lec', () => triaDe([...LECTURES, ...LLARGUES], 'lec', 'tria2', 'barca', lectura, 'lectures'));
+  clic('#lec', () => triaDe([...LECTURES, ...LLARGUES], 'lec', 'tria2', 'barca', lectura));
   clic('#voc', paraules);
   clic('#red', escriptura);
   clic('#oral', () => { location.href = 'oral/index.html'; });
-  clic('#exa', () => siObert('examen', undefined, examen));
+  clic('#exa', examen);
   clic('#sim', () => prova({ clau: 'sim', ico: 'taronja', nom: t('sim'), tria: tandaSim, temps: 900 }));
   clic('#err', () => prova({ ico: 'flama', nom: t('err'), tria: () => mescla(Object.keys(E.errors)).sort((a, b) => E.errors[a][2] - E.errors[b][2]).slice(0, 10) }));
   obriHui();
@@ -120,9 +119,9 @@ function tema(id) {
 
 function llengua() {
   pinta(`${dalt()}<h1>${t('est')}</h1><h2>${t('textos')}</h2><p class="suau">${t('textosS')}</p>
-   <div class="parts">${BUITS.map((b, i) => { const n = E.millor['b-' + b.id]; return `<button class="part text15" data-n="${i}"><span><h3 lang="ca">${b.nom}</h3><small>${tx(b)}</small></span><b>${!obert('buits', b.id) ? pany() : n === undefined ? '→' : n + '/' + b.h.length}</b></button>`; }).join('')}</div>
+   <div class="parts">${BUITS.map((b, i) => { const n = E.millor['b-' + b.id]; return `<button class="part text15" data-n="${i}"><span><h3 lang="ca">${b.nom}</h3><small>${tx(b)}</small></span><b>${n === undefined ? '→' : n + '/' + b.h.length}</b></button>`; }).join('')}</div>
    <h2>${t('temes')}</h2><p class="suau">${t('temesS')}</p><button class="boto clar" id="mur2">${t('mur')}</button>`);
-  clic('#torna', inici); clic('[data-n]', e => { const b = BUITS[+e.dataset.n]; siObert('buits', b.id, () => buits(b), llengua); }); clic('#mur2', irMur);
+  clic('#torna', inici); clic('[data-n]', e => buits(BUITS[+e.dataset.n])); clic('#mur2', irMur);
 }
 
 const avisError = s => s ? `<p class="suau avisE">${s}</p>` : '';
@@ -210,11 +209,10 @@ function prova(c) {
   mostra();
 }
 
-function triaDe(llista, titol, sub, ico, obri, tipus) {
-  const jo = () => triaDe(llista, titol, sub, ico, obri, tipus);
-  pinta(`${dalt()}<h1>${t(titol)}</h1><p class="suau">${t(sub)}</p><div class="parts">${llista.map((r, i) => `<button class="part" data-n="${i}">${dibuix(ico)}<span><h3 lang="ca">${r.nom}</h3><small>${tx(r) || ''}</small></span><b>${obert(tipus, r.id) ? '→' : pany()}</b></button>`).join('')}</div>`);
+function triaDe(llista, titol, sub, ico, obri) {
+  pinta(`${dalt()}<h1>${t(titol)}</h1><p class="suau">${t(sub)}</p><div class="parts">${llista.map((r, i) => `<button class="part" data-n="${i}">${dibuix(ico)}<span><h3 lang="ca">${r.nom}</h3><small>${tx(r) || ''}</small></span><b>→</b></button>`).join('')}</div>`);
   clic('#torna', inici);
-  clic('[data-n]', e => { const r = llista[+e.dataset.n]; siObert(tipus, r.id, () => obri(r), jo); });
+  clic('[data-n]', e => obri(llista[+e.dataset.n]));
 }
 
 function lectura(r) {
@@ -235,7 +233,7 @@ const DIES = [1, 3, 7, 14, 30];
 const avui = () => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
 const FITXES = PARAULES.flatMap(g => g.p.map(p => ({ k: g.id + ':' + p[0], g: g.id, p })));
 function perRepassar() { return FITXES.filter(f => E.paraules[f.k] && E.paraules[f.k][1] <= avui()); }
-const novesDe = id => FITXES.filter(f => !E.paraules[f.k] && obert('paraules', f.g) && (!id || f.g === id)).slice(0, 5);
+const novesDe = id => FITXES.filter(f => !E.paraules[f.k] && (!id || f.g === id)).slice(0, 5);
 const sentit = f => dosT(f.p[2], f.p[3]);
 const exemple = (f, buit) => esc(f.p[1]).replace(/\*([^*]+)\*/g, buit ? '<u>&nbsp;</u>' : '<b>$1</b>');
 function paraules() {
@@ -243,8 +241,8 @@ function paraules() {
   pinta(`${dalt()}<div class="final" style="margin-top:0"><div><h1>${t('voc')}</h1><p class="suau">${t('com')}</p></div><div>${dibuix('magrana')}</div></div>
    ${rep + noves ? `<button class="boto" id="hui">${t('avui')}</button><p class="suau" style="margin-top:8px">${t('avuiS')}</p>` : `<p class="perque">${t('resP')}</p>`}
    <table class="tipus" style="margin-top:14px"><tr><td>${t('perRep')}</td><td>${rep}</td></tr><tr><td>${t('novesP')}</td><td>${noves}</td></tr><tr><td>${t('apreses')}</td><td>${apreses}/${FITXES.length}</td></tr></table>
-   <h2>${t('grups')}</h2><div class="parts">${PARAULES.map((g, i) => `<button class="part text15" data-n="${i}"><span><h3 lang="ca">${g.nom}</h3><small>${tx(g)}</small></span><b>${obert('paraules', g.id) ? `${FITXES.filter(f => f.g === g.id && E.paraules[f.k]).length}/${g.p.length}` : pany()}</b></button>`).join('')}</div>`);
-  clic('#torna', inici); clic('#hui', () => sessio(perRepassar().slice(0, 15), novesDe())); clic('[data-n]', e => { const g = PARAULES[+e.dataset.n]; siObert('paraules', g.id, () => grup(g), paraules); });
+   <h2>${t('grups')}</h2><div class="parts">${PARAULES.map((g, i) => `<button class="part text15" data-n="${i}"><span><h3 lang="ca">${g.nom}</h3><small>${tx(g)}</small></span><b>${FITXES.filter(f => f.g === g.id && E.paraules[f.k]).length}/${g.p.length}</b></button>`).join('')}</div>`);
+  clic('#torna', inici); clic('#hui', () => sessio(perRepassar().slice(0, 15), novesDe())); clic('[data-n]', e => grup(PARAULES[+e.dataset.n]));
 }
 function grup(g) {
   const noves = novesDe(g.id);
@@ -299,11 +297,11 @@ const META = r => r.inf ? [170, 190] : [200, 220];
 const textPar = (s, [a, z]) => { const n = comptaPar(s); return `<b>${n}</b> ${t('par')}, ${t('obj')} ${a}-${z}`; };
 
 function escriptura() {
-  const fila = (r, k, i) => `<button class="part text15" data-${k}="${i}"><span><h3 lang="ca">${r.nom}</h3><small>${tx(r)}${MOSTRES.some(m => m.id === r.id) ? ` (${t('ambMostra')})` : ''}</small></span><b>${!obert('escriptura', r.id) ? pany() : E.textos[r.id]?.trim() ? comptaPar(E.textos[r.id]) : '→'}</b></button>`;
+  const fila = (r, k, i) => `<button class="part text15" data-${k}="${i}"><span><h3 lang="ca">${r.nom}</h3><small>${tx(r)}${MOSTRES.some(m => m.id === r.id) ? ` (${t('ambMostra')})` : ''}</small></span><b>${E.textos[r.id]?.trim() ? comptaPar(E.textos[r.id]) : '→'}</b></button>`;
   pinta(`${dalt()}<h1>${t('red')}</h1><h2>${t('redTxt')}</h2><p class="suau">${t('redTxtS')}</p><div class="parts">${REDACCIONS.map((r, i) => fila(r, 'r', i)).join('')}</div>
    <h2>${t('med')}</h2><p class="suau">${t('medS')}</p><div class="parts">${MEDIACIONS.map((r, i) => fila(r, 'm', i)).join('')}</div>
    <h2>${t('form')}</h2><p class="suau">${t('formS')}</p><button class="boto clar" id="form">${t('form')}</button>`);
-  clic('#torna', inici); const obri = r => siObert('escriptura', r.id, () => redaccio(r), escriptura);
+  clic('#torna', inici); const obri = redaccio;
   clic('[data-r]', e => obri(REDACCIONS[+e.dataset.r])); clic('[data-m]', e => obri(MEDIACIONS[+e.dataset.m])); clic('#form', formules);
 }
 function formules() {

@@ -1,6 +1,6 @@
 # Assaig C1
 
-Práctica independiente y gratuita para preparar el C1 de valenciano, en español, ruso, ucraniano, rumano, inglés y árabe. Versión de prueba.
+Práctica independiente y gratuita para preparar el C1 de valenciano, en español, ruso, ucraniano, rumano, inglés y árabe. Todas las funciones son gratis.
 
 Abrir: https://zored87-rgb.github.io/assaig-c1/
 

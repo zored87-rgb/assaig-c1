@@ -6,13 +6,13 @@ Object.assign(TX.es, { infT: 'Sobre la aplicación y privacidad', infAvis: 'Avis
     'Cómo se han hecho los textos', 'Los ejercicios son propios y se han escrito con ayuda de inteligencia artificial. Las dudas se han consultado en la gramática de la AVL, pero todavía no los ha revisado un profesor nativo. Puede haber errores: si algo no te cuadra, manda la norma de la AVL.',
     'Qué se guarda', 'Tus respuestas, tus textos y tus grabaciones se quedan en este dispositivo, dentro del navegador. A nosotros no nos llega nada. No hay cuentas, anuncios ni estadísticas. Para borrarlo todo, borra los datos de esta web en el navegador.',
     'Qué ven otros', 'La web está alojada en GitHub Pages, que puede registrar la dirección IP de las visitas por seguridad. El corrector de Softcatalà es una web ajena: solo recibe tu texto si lo pegas allí.',
-    'Cuánto cuesta', 'Nada: es una versión de prueba. La versión completa todavía no se vende.'] });
+    'Cuánto cuesta', 'Nada: todas las funciones son gratis. Si algún día ponemos anuncios, lo diremos aquí antes.'] });
 Object.assign(TX.ru, { infT: 'О приложении и приватность', infAvis: 'Сообщить об ошибке', infAvisS: 'Откроется GitHub, там нужен аккаунт. Сообщения видны всем: не пишите личных данных.',
   inf: ['Что это', 'Assaig C1: независимая тренировка для подготовки к C1 по валенсийскому. Это не сайт JQCV, и он с ней не связан. Хороший результат здесь не гарантирует, что вы сдадите экзамен.',
     'Как сделаны тексты', 'Задания свои, написаны с помощью искусственного интеллекта. Спорные места сверялись с грамматикой AVL, но преподаватель-носитель их ещё не проверял. Возможны ошибки: если сомневаетесь, верьте норме AVL.',
     'Что сохраняется', 'Ответы, тексты и записи голоса остаются на этом устройстве, в браузере. К нам ничего не приходит. Нет аккаунтов, рекламы и статистики. Чтобы стереть всё, удалите данные этого сайта в браузере.',
     'Что видят другие', 'Сайт размещён на GitHub Pages: ради безопасности этот сервис может записывать IP-адреса посетителей. Проверка Softcatalà: чужой сайт, он получит текст, только если вы сами его туда вставите.',
-    'Сколько стоит', 'Нисколько: это пробная версия. Полная версия пока не продаётся.'] });
+    'Сколько стоит', 'Нисколько: все функции бесплатны. Если когда-нибудь появится реклама, мы сначала напишем об этом здесь.'] });
 
 function info() {
   const x = t('inf');
